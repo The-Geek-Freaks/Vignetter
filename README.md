@@ -1,11 +1,11 @@
 <div align="center">
   <h1>🎨 Vignetter for OBS Studio</h1>
-  <p>A comprehensive vignette effect filter plugin for OBS Studio with advanced customization options.</p>
-  <p>Perfect for streamers, content creators, and professional broadcasters.</p>
+  <p>A vignette filter for OBS Studio with four shapes, colour blend modes and 16 presets.</p>
+  <p>One Lua file, no installation, no dependencies.</p>
 
   ![Downloads](https://img.shields.io/github/downloads/The-Geek-Freaks/Vignetter/total)
-  ![Version](https://img.shields.io/badge/Version-2.0.0-blue)
-  ![Python](https://img.shields.io/badge/OBS--Lua-Compatible-green.svg)
+  ![Version](https://img.shields.io/badge/Version-3.0.0-blue)
+  [![Tests](https://github.com/The-Geek-Freaks/Vignetter/actions/workflows/tests.yml/badge.svg)](https://github.com/The-Geek-Freaks/Vignetter/actions/workflows/tests.yml)
   ![OBS](https://img.shields.io/badge/OBS-30.0+-purple.svg)
   ![Windows](https://img.shields.io/badge/Windows-10%2F11-blue)
   ![macOS](https://img.shields.io/badge/macOS-11.0+-silver)
@@ -18,266 +18,147 @@
   <img src="docs/banner.png" alt="Vignetter Interface" width="800"/>
 </div>
 
+> **Version 3.0.0 fixes the black image on Linux and macOS** ([#1](https://github.com/The-Geek-Freaks/Vignetter/issues/1)). The shader of 2.0 did not compile on OpenGL, so the filter drew nothing. Scenes that use Vignetter 2.0 keep working; see [Upgrading from 2.0](#-upgrading-from-20).
+
+> **AI disclosure** (as required by the [OBS Forum Resource and IP Policy](https://obsproject.com/forum/threads/forum-resource-and-ip-policy.178569/)): this project is built with AI coding assistants operated and directed by the maintainer. Version 3.0.0 was rewritten with substantial assistance from Anthropic Claude (Lua code, the effect shader, the tests in `dev/` and this documentation). Every release is checked by the automated tests described under [Development](#-development), which run the filter inside a real OBS Studio on Linux (OpenGL) and Windows (Direct3D 11). Bug reports are welcome on the [issue tracker](https://github.com/The-Geek-Freaks/Vignetter/issues).
+
 ## 📑 Table of Contents
-- [✨ Key Features](#-key-features)
-- [🎯 Use Cases](#-use-cases)
+- [✨ Features](#-features)
 - [💻 Installation](#-installation)
-- [🎨 Presets & Shapes](#-presets--shapes)
-- [🛠️ Configuration](#️-configuration)
 - [🎮 Usage](#-usage)
-- [📸 Examples](#-examples)
+- [🛠️ Settings](#️-settings)
+- [🎨 Presets](#-presets)
+- [⬆️ Upgrading from 2.0](#-upgrading-from-20)
 - [🔧 Troubleshooting](#-troubleshooting)
+- [🧪 Development](#-development)
 - [📄 License](#-license)
 
-## ✨ Key Features
+## ✨ Features
 
-### 🖌️ Advanced Vignette Customization
-- **Highly Configurable Effects**: 
-  - Adjust intensity, roundness, feathering, and opacity
-  - Precise positioning with center X/Y controls
-  - Real-time preview for immediate visual feedback
-- **Multiple Vignette Shapes**:
-  - Classic oval vignette
-  - Rectangular with adjustable corner radius
-  - Diamond shape for creative effects
-  - Star shape for decorative purposes
+- **Four shapes**: oval, rectangle, diamond and star, each with rotation and aspect ratio; rectangle, diamond and star also with a shape strength.
+- **Free position**: move the centre of the vignette anywhere in the image.
+- **Dark or coloured**: the classic darkening vignette, or any colour with the blend modes Normal, Multiply, Screen and Overlay.
+- **16 presets**: from Cinematic and Sepia to Cyberpunk and Neon Lights. A preset is a starting point: change any slider afterwards and it stays that way.
+- **Leaves the middle alone**: inside the inner radius the image is untouched, and transparent areas of a source stay transparent.
+- **English and German**: the interface follows the language of OBS.
+- **Works with every renderer of OBS**: Direct3D 11 on Windows, OpenGL on Linux and macOS.
 
 <div align="center">
   <img src="docs/features-shapes.png" alt="Vignetter Shape Options" width="700"/>
-  <p><i>Different shape options available in Vignetter</i></p>
-</div>
-
-### 🎨 Creative Color Control
-- **Custom Color Options**:
-  - Use default darkening effect or choose custom colors
-  - RGB color control for precise tint selection
-  - Multiple blend modes (Normal, Multiply, Screen, Overlay)
-- **Professional Presets**:
-  - 16+ built-in presets including Cinematic, Vintage, Horror, and more
-  - Creative options like Cyberpunk, Neon Lights, and Retro Gaming
-  - Easy switching between different looks
-
-<div align="center">
-  <img src="docs/features-colors.png" alt="Vignetter Color Options" width="700"/>
-  <p><i>Color customization interface</i></p>
-</div>
-
-### ⚙️ Professional Features
-- **Advanced Shape Control**:
-  - Rotation for dynamic angle adjustment
-  - Shape strength for intensity control
-  - Aspect ratio adjustment for stretching effects
-- **Localization**:
-  - Built-in support for English and German
-  - Easily expandable to other languages
-  - Automatic language detection
-
-## 🎯 Use Cases
-
-### Streaming Setup
-- Create professional-looking stream borders
-- Add mood and atmosphere to gaming content
-- Highlight specific areas of your broadcast
-- Create distinct visual styles for different stream segments
-
-<div align="center">
-  <img src="docs/usecase-streaming.png" alt="Vignetter in streaming setup" width="700"/>
-  <p><i>Example of Vignetter enhancing a gaming stream</i></p>
-</div>
-
-### Content Creation
-- Add cinematic quality to video productions
-- Create nostalgic vintage looks for themed content
-- Enhance focus on subjects with targeted vignetting
-- Match visual style to branding with custom colors
-
-### Creative Effects
-- Design unique overlays with star and diamond shapes
-- Create cyberpunk or futuristic aesthetics
-- Develop signature looks with custom presets
-- Enhance mood with color-tinted vignettes
-
-<div align="center">
-  <img src="docs/usecase-creative.png" alt="Creative vignette effects" width="700"/>
-  <p><i>Creative vignette effects using different shapes and colors</i></p>
+  <p><i>The shapes of Vignetter</i></p>
 </div>
 
 ## 💻 Installation
 
-1. Download the latest release from the [Releases](https://github.com/TheGeekFreaks/Vignetter/releases) page
-2. Place the script in your OBS scripts folder:
+1. Download `vignetter.lua` from the [latest release](https://github.com/The-Geek-Freaks/Vignetter/releases/latest).
+2. Put it anywhere you like, for example into the OBS scripts folder:
    - Windows: `%APPDATA%\obs-studio\scripts`
    - macOS: `~/Library/Application Support/obs-studio/scripts`
    - Linux: `~/.config/obs-studio/scripts`
-3. In OBS Studio:
-   - Go to Tools → Scripts
-   - Click the + button
-   - Select the downloaded `vignetter.lua` file
-   - Add as a filter to any source or scene
+3. In OBS Studio open **Tools → Scripts**, click **+** and select `vignetter.lua`.
+
+To update, replace the file and press the reload button in **Tools → Scripts** (or restart OBS).
 
 <div align="center">
   <img src="docs/installation.png" alt="Vignetter installation" width="700"/>
-  <p><i>Installing Vignetter in OBS Studio</i></p>
+  <p><i>Adding the script in OBS Studio</i></p>
 </div>
-
-### Platform-Specific Notes
-
-#### Windows
-- Compatible with Windows 10/11
-- OBS Studio 30.0+ recommended
-- No additional dependencies required
-
-#### macOS
-- Compatible with macOS 11.0 (Big Sur) or higher
-- OBS Studio 30.0+ recommended
-- No additional dependencies required
-
-#### Linux
-- Compatible with most modern distributions
-- OBS Studio 30.0+ recommended
-- No additional dependencies required
-
-## 🎨 Presets & Shapes
-
-### Built-in Presets
-Vignetter includes 16+ professionally designed presets for instant looks:
-
-1. **Cinematic Look**: Film-like widescreen appearance
-2. **Sepia Tone**: Warm vintage effect
-3. **Oval Vignette**: Traditional photography style
-4. **Dramatic Contrast**: Strong vignette with high contrast
-5. **Vintage Look**: Faded colors with subtle sepia
-6. **Horror/Mystery**: Dark with slight blue tint
-7. **Dream Sequence**: Soft with white glow
-8. **Focus Vignette**: Highlights specific areas
-
-<div align="center">
-  <img src="docs/presets-standard.png" alt="Standard vignette presets" width="700"/>
-  <p><i>Standard vignette presets in action</i></p>
-</div>
-
-**Creative Presets**:
-- **Glowing Borders**: Inverted with golden edges
-- **Cyberpunk**: Futuristic with blue tones
-- **Split-Toning**: Diamond shape with warm orange
-- **Retro Gaming**: Star-shaped purple vignette
-- **Old Film**: Strong edge darkening
-- **Sunset**: Warm orange tones
-- **Duotone**: Blue-green contrast
-- **Neon Lights**: Vibrant pink club-like effect
-
-<div align="center">
-  <img src="docs/presets-creative.png" alt="Creative vignette presets" width="700"/>
-  <p><i>Creative presets for unique visual styles</i></p>
-</div>
-
-### Available Shapes
-- **Oval**: Traditional rounded vignette
-- **Rectangle**: Squared edges with adjustable corners
-- **Diamond**: Angular creative effect
-- **Star**: Decorative star-shaped pattern
-
-## 🛠️ Configuration
-
-### Basic Settings
-1. **Radius Controls**:
-   - Inner Radius: Size of visible area (0.0-5.0)
-   - Outer Radius: Extension of vignette (0.0-5.0)
-   - Opacity: Effect transparency (0.0-1.0)
-
-2. **Position Controls**:
-   - Center X/Y: Position of vignette (0.0-1.0)
-   - Aspect Ratio: Width/height shape ratio (0.5-2.0)
-
-3. **Shape Options**:
-   - Shape Type: Select between oval, rectangle, diamond, or star
-   - Shape Strength: Intensity of shape effect (0.5-2.0)
-   - Rotation: Angle of the vignette shape (0.0-360.0)
-
-<div align="center">
-  <img src="docs/configuration-interface.png" alt="Vignetter configuration interface" width="700"/>
-  <p><i>Vignetter's comprehensive configuration interface</i></p>
-</div>
-
-### Color Settings
-- **Custom Color Toggle**: Enable/disable custom vignette color
-- **RGB Controls**: Adjust red, green, and blue components (0.0-1.0)
-- **Blend Mode**: Choose between Normal, Multiply, Screen, and Overlay
 
 ## 🎮 Usage
 
-1. **Adding the Filter**:
-   - In OBS, right-click any source → Filters
-   - Click "+" under Effect Filters
-   - Select "Vignetter"
+1. Right-click a source or scene → **Filters**.
+2. Click **+** under *Effect Filters* and choose **Vignetter**.
+3. Pick a preset or set the sliders yourself.
 
 <div align="center">
   <img src="docs/usage-add-filter.png" alt="Adding Vignetter as a filter" width="700"/>
-  <p><i>Adding Vignetter as a filter in OBS Studio</i></p>
+  <p><i>Adding Vignetter as a filter</i></p>
 </div>
 
-2. **Quick Setup**:
-   - Choose a preset from the dropdown menu
-   - Adjust basic parameters as needed
-   - Fine-tune color and shape settings
+## 🛠️ Settings
 
-3. **Advanced Customization**:
-   - Select vignette shape
-   - Adjust position and rotation
-   - Set custom color and blend mode
-   - Fine-tune radius and opacity
+| Setting | Range | What it does |
+|---|---|---|
+| Preset | list | Applies a preset once, when you choose it. The position is kept. |
+| Apply preset again | button | Puts the sliders back to the chosen preset. |
+| Inner Radius | 0 to 5 | Where the vignette starts. Inside, the image is untouched. |
+| Outer Radius | 0 to 5 | Where the vignette reaches full strength. A larger distance to the inner radius gives a softer falloff. |
+| Opacity | 0 to 1 | Strength of the vignette. |
+| Center X / Y | 0 to 1 | Position of the centre. |
+| Shape Type | list | Oval, Rectangle, Diamond, Star. |
+| Shape Strength | 0.5 to 2 | Scales rectangle, diamond and star (hidden for the oval, where it has no effect). |
+| Rotation | 0 to 360° | Turns the shape. |
+| Aspect Ratio | 0.5 to 2 | Above 1 the vignette gets narrower, below 1 wider. |
+| Custom Color | tick box | Uses a colour instead of darkening. |
+| Vignette Color | colour | The colour of the vignette. |
+| Blend Mode | list | Normal, Multiply, Screen, Overlay. |
+| Classic darkening (Vignetter 2.0) | tick box | Renders the dark vignette as 2.0 did, see below. |
+
+A radius of 1 reaches the edge of the image at the middle of each side; the corners are at about 1.41.
 
 <div align="center">
-  <img src="docs/usage-advanced.png" alt="Advanced Vignetter customization" width="700"/>
-  <p><i>Advanced customization options in action</i></p>
+  <img src="docs/configuration-interface.png" alt="Vignetter configuration interface" width="700"/>
+  <p><i>The filter dialog (screenshot of 2.0; in 3.0 the three colour sliders are a colour button)</i></p>
 </div>
 
-## 📸 Examples
+## 🎨 Presets
 
-Here are some examples of different vignette effects created with the plugin:
-
-<div align="center">
-  <img src="docs/example-cinematic.png" alt="Cinematic vignette" width="700"/>
-  <p><i>Cinematic vignette preset</i></p>
-</div>
-
-<div align="center">
-  <img src="docs/example-horror.png" alt="Horror vignette" width="700"/>
-  <p><i>Horror/Mystery vignette preset</i></p>
-</div>
+| Dark | Coloured | Creative |
+|---|---|---|
+| Cinematic Look | Sepia Tone | Glowing Borders |
+| Oval Vignette | Dramatic Contrast | Cyberpunk (rectangle) |
+| Focus Vignette | Vintage Look | Split-Toning (diamond) |
+| | Horror/Mystery (rectangle) | Retro Gaming (star) |
+| | Dream Sequence | Duotone (diamond) |
+| | Old Film | Neon Lights (rectangle) |
+| | Sunset | |
 
 <div align="center">
-  <img src="docs/example-cyberpunk.png" alt="Cyberpunk vignette" width="700"/>
-  <p><i>Cyberpunk vignette preset</i></p>
+  <img src="docs/presets-standard.png" alt="Standard vignette presets" width="700"/>
+  <img src="docs/presets-creative.png" alt="Creative vignette presets" width="700"/>
 </div>
 
 <div align="center">
-  <img src="docs/example-retro.png" alt="Retro Gaming vignette" width="700"/>
-  <p><i>Retro Gaming vignette preset with star shape</i></p>
+  <img src="docs/example-cinematic.png" alt="Cinematic vignette" width="420"/>
+  <img src="docs/example-horror.png" alt="Horror vignette" width="420"/>
+  <img src="docs/example-cyberpunk.png" alt="Cyberpunk vignette" width="420"/>
+  <img src="docs/example-retro.png" alt="Retro Gaming vignette" width="420"/>
 </div>
+
+## ⬆️ Upgrading from 2.0
+
+Replace the file; your scenes and filter settings are kept. Three things look or behave differently:
+
+- **The dark vignette no longer changes the middle of the image.** Version 2.0 made the middle up to a third brighter, darkened the whole top and bottom rows and made the edges see-through. If you prefer that look, tick **Classic darkening (Vignetter 2.0)**; it renders exactly as before.
+- **Presets no longer reset your sliders.** Version 2.0 applied the selected preset again every time the filter dialog was opened. Now a preset is applied once, and each preset is complete, so nothing is left over from the one chosen before.
+- **The colour is a colour button** instead of three sliders. Colours set in 2.0 are taken over.
+
+The full list is in the [changelog](CHANGELOG.md).
 
 ## 🔧 Troubleshooting
 
-### Common Issues
-1. **Filter Not Appearing**:
-   - Ensure script is properly installed
-   - Check OBS Studio version (30.0+ recommended)
-   - Try restarting OBS
+- **The filter is not in the list**: add `vignetter.lua` under **Tools → Scripts** first. Filters from scripts only exist while the script is loaded.
+- **Black or unchanged image**: open **Tools → Scripts → Script Log**. If Vignetter cannot build its shader it says so there and passes the source through unchanged. Please [report it](https://github.com/The-Geek-Freaks/Vignetter/issues) with the log line, your OBS version and operating system.
+- **Help**: [Discord](https://tgf.click/discord) or the [issue tracker](https://github.com/The-Geek-Freaks/Vignetter/issues).
 
-2. **Visual Glitches**:
-   - Reset parameters to defaults
-   - Try a different preset
-   - Check for graphics driver updates
+## 🧪 Development
 
-3. **Performance Issues**:
-   - Reduce complexity of other effects
-   - Consider hardware requirements
-   - Update to latest OBS version
+Everything in `dev/` is for development only; users need just `vignetter.lua`.
 
-### Support
-- Check the [GitHub Issues](https://github.com/TheGeekFreaks/Vignetter/issues) page
-- Join our [Discord](https://tgf.click/discord) for help
-- Submit detailed bug reports with OBS logs
+```bash
+# offline tests against a mock of the OBS API (LuaJIT via the Python package lupa)
+python dev/run_lua.py dev/tests/test_script.lua
+
+# the filter inside a real, headless OBS Studio on OpenGL (Docker)
+docker build -t obs-rig dev/rig
+docker run --rm -e RIG_SCRIPTS=vignetter.lua -v "$PWD":/work obs-rig dev/tests/obs_live_check.py
+
+# Windows: compile the shader with the Direct3D compiler, then run inside a portable OBS
+python dev/effect_to_hlsl.py vignetter.lua
+python dev/rig/run_windows.py --obs C:\path\to\obs-portable --scripts vignetter.lua dev/tests/obs_live_check.py
+```
+
+The live check renders a colour source through the filter and compares pixels with a Python model of the shader, for every shape and blend mode, and it drives the filter dialog (presets, buttons, settings saved by 2.0). [GitHub Actions](https://github.com/The-Geek-Freaks/Vignetter/actions/workflows/tests.yml) runs all of this on Linux and Windows for every push.
 
 ## ☕ Donate
 
@@ -294,10 +175,10 @@ This project is licensed under the GNU General Public License v3.0 - see the [LI
 ---
 
 <div align="center">
-  <p> TheGeekFreaks &copy; 2025</p>
+  <p> TheGeekFreaks &copy; 2025-2026</p>
   <p>
     <a href="https://tgf.click/discord">Discord</a> &bull;
-    <a href="https://github.com/TheGeekFreaks">GitHub</a> &bull;
+    <a href="https://github.com/The-Geek-Freaks">GitHub</a> &bull;
     <a href="https://www.youtube.com/TheGeekFreaks">YouTube</a>
   </p>
 </div>
