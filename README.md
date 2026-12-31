@@ -129,7 +129,7 @@ A radius of 1 reaches the edge of the image at the middle of each side; the corn
 
 Replace the file; your scenes and filter settings are kept. Three things look or behave differently:
 
-- **The dark vignette no longer changes the middle of the image.** Version 2.0 made the middle up to a third brighter, darkened the whole top and bottom rows and made the edges see-through. If you prefer that look, tick **Classic darkening (Vignetter 2.0)**; it renders exactly as before.
+- **New dark vignettes no longer change the middle of the image.** Version 2.0 made the middle up to a third brighter, darkened the whole top and bottom rows and made the edges see-through. Filters you adjusted in 2.0 keep that look: **Classic darkening (Vignetter 2.0)** is ticked for them automatically and renders exactly as before. Untick it to get the corrected vignette. Only a 2.0 filter that was left completely at its defaults switches to the corrected rendering by itself.
 - **Presets no longer reset your sliders.** Version 2.0 applied the selected preset again every time the filter dialog was opened. Now a preset is applied once, and each preset is complete, so nothing is left over from the one chosen before.
 - **The colour is a colour button** instead of three sliders. Colours set in 2.0 are taken over.
 

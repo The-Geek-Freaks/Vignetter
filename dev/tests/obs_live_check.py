@@ -172,10 +172,23 @@ def main() -> int:
         rig.helper("props", SRC, FLT)
         t.check("2.0 preset selection is not applied again", abs(rig.settings(SRC, FLT).get("opacity", 0) - 0.44) < 1e-6,
                 rig.settings(SRC, FLT).get("opacity"))
+        t.check("a filter adjusted in 2.0 keeps the 2.0 rendering", s.get("classic") is True and s.get("settings_version") == 3, s)
         migrated = dict(DEFAULTS)
         migrated.update(rig.settings(SRC, FLT))
         img = rig.screenshot(SRC, W, H)
         t.check("migrated filter is rendered", all(close(img.getpixel(p), model(p[0], p[1], migrated), 3) for p in POINTS))
+
+        rig.remove_filter(SRC, FLT)
+        rig.add_filter(SRC, FLT, KIND, {"opacity": 0.6, "inner_radius": 0.5})
+        old_look = dict(DEFAULTS)
+        old_look.update(rig.settings(SRC, FLT))
+        img = rig.screenshot(SRC, W, H)
+        t.check("a dark vignette from 2.0 is rendered as in 2.0", old_look.get("classic") is True
+                and all(close(img.getpixel(p), model(p[0], p[1], old_look), 3) for p in POINTS), old_look.get("classic"))
+        rig.remove_filter(SRC, FLT)
+        rig.add_filter(SRC, FLT, KIND, {})
+        t.check("a new filter uses the corrected rendering", rig.settings(SRC, FLT).get("classic") is not True
+                and close(rig.screenshot(SRC, W, H).getpixel((160, 90)), BASE, 1), rig.settings(SRC, FLT))
 
         # -- two filters on one source -------------------------------------------
         rig.add_filter(SRC, FLT + " 2", KIND, {"use_color": True, "vignette_color": obs_color(255, 255, 255),

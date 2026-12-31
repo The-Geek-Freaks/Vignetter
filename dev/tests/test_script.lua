@@ -130,6 +130,15 @@ check(not mock.obs_data_has_user_value(old_settings, "vignette_color_r"), "old c
 mock.open_properties(old)
 check(near(mock.obs_data_get_double(old_settings, "opacity"), 0.44), "old preset selection is not applied again")
 check(mock.render(old) ~= nil, "migrated filter renders")
+check(mock.obs_data_get_bool(old_settings, "classic") == true, "a filter adjusted in 2.0 keeps the 2.0 rendering")
+local _, _, fresh_settings = mock.create_filter()
+check(mock.obs_data_get_bool(fresh_settings, "classic") == false and mock.obs_data_get_int(fresh_settings, "settings_version") == 3,
+    "a new filter uses the corrected rendering")
+-- a copy of a 3.0 filter (OBS copies the settings, version included) must not turn classic
+local _, _, copy_settings = mock.create_filter({ opacity = 0.5, settings_version = 3 })
+check(mock.obs_data_get_bool(copy_settings, "classic") == false, "a copied 3.0 filter stays as it is")
+local _, _, unticked = mock.create_filter({ opacity = 0.5, classic = false })
+check(mock.obs_data_get_bool(unticked, "classic") == false, "an explicit choice is kept")
 
 section("properties without an instance")
 check(info.get_properties(nil) ~= nil, "get_properties(nil)")

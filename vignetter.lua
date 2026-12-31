@@ -54,7 +54,7 @@ local L10N = {
         blend_screen = "Screen",
         blend_overlay = "Overlay",
         classic = "Classic darkening (Vignetter 2.0)",
-        classic_desc = "Renders the dark vignette like version 2.0: the middle of the image gets brighter, the top and bottom rows darker, and the edges become see-through. Only used while Custom Color is off.",
+        classic_desc = "Renders the dark vignette like version 2.0: the middle of the image gets brighter, the top and bottom rows darker, and the edges become see-through. Ticked automatically for filters that were adjusted in 2.0, so they keep their look. Only used while Custom Color is off.",
         info = "Vignetter %s · inside the inner radius the image is untouched, at the outer radius the vignette is at full strength.",
         description = "Vignette filter with four shapes, colour blend modes and %d presets.",
         how_to = "Add it via <i>Filters &rarr; + &rarr; %s</i> on any source or scene.",
@@ -98,7 +98,7 @@ local L10N = {
         blend_screen = "Negativ multiplizieren",
         blend_overlay = "Ineinanderkopieren",
         classic = "Klassische Abdunklung (Vignetter 2.0)",
-        classic_desc = "Zeichnet die dunkle Vignette wie Version 2.0: Die Bildmitte wird heller, die oberen und unteren Zeilen dunkler, und die Ränder werden durchscheinend. Wirkt nur, solange „Eigene Farbe“ aus ist.",
+        classic_desc = "Zeichnet die dunkle Vignette wie Version 2.0: Die Bildmitte wird heller, die oberen und unteren Zeilen dunkler, und die Ränder werden durchscheinend. Bei Filtern, die in 2.0 eingestellt wurden, ist das automatisch angehakt, damit sie ihr Aussehen behalten. Wirkt nur, solange „Eigene Farbe“ aus ist.",
         info = "Vignetter %s · innerhalb des inneren Radius bleibt das Bild unverändert, am äußeren Radius hat die Vignette ihre volle Stärke.",
         description = "Vignette-Filter mit vier Formen, Farb-Mischmodi und %d Voreinstellungen.",
         how_to = "Hinzufügen über <i>Filter &rarr; + &rarr; %s</i> an jeder Quelle oder Szene.",
@@ -196,9 +196,26 @@ local function apply_preset(settings, preset)
     end
 end
 
--- Settings written by Vignetter 2.0: the colour was three sliders, and there was
--- no record of which preset had already been applied.
+local SETTINGS_VERSION = 3
+local V2_KEYS = {
+    "inner_radius", "outer_radius", "opacity", "center_x", "center_y", "aspect_ratio", "blend_mode", "shape_type",
+    "shape_strength", "rotation", "use_color", "preset_selection", "vignette_color_r", "vignette_color_g", "vignette_color_b",
+}
+
+-- Settings written by Vignetter 2.0 carry no version. A filter that was adjusted
+-- in 2.0 keeps the 2.0 rendering of the dark vignette, so existing scenes look
+-- the same after the update. The colour was three sliders then, and there was no
+-- record of which preset had already been applied.
 local function migrate_settings(settings)
+    if obs.obs_data_get_int(settings, "settings_version") >= SETTINGS_VERSION then return end
+    for _, key in ipairs(V2_KEYS) do
+        if obs.obs_data_has_user_value(settings, key) then
+            if not obs.obs_data_has_user_value(settings, "classic") then obs.obs_data_set_bool(settings, "classic", true) end
+            break
+        end
+    end
+    obs.obs_data_set_int(settings, "settings_version", SETTINGS_VERSION)
+
     local had_rgb = false
     for _, key in ipairs({ "vignette_color_r", "vignette_color_g", "vignette_color_b" }) do
         if obs.obs_data_has_user_value(settings, key) then had_rgb = true end
