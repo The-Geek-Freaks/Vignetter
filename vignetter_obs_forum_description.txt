@@ -1,0 +1,70 @@
+[CENTER][SIZE=7][COLOR=#B795F3]VIGNETTER[/COLOR][/SIZE]
+[SIZE=5][COLOR=#9370DB]Vignette Filter for OBS Studio[/COLOR][/SIZE]
+[/CENTER]
+
+[HR][/HR]
+
+[CENTER][SIZE=4][COLOR=#A088E0][B]FOUR SHAPES, COLOUR BLEND MODES, 16 PRESETS – ONE LUA SCRIPT, NO DEPENDENCIES[/B][/COLOR][/SIZE][/CENTER]
+
+[SIZE=5][B][COLOR=#9370DB]Description[/COLOR][/B][/SIZE]
+[QUOTE]
+[COLOR=#8A6BBE][SIZE=4]Vignetter adds a vignette filter to OBS Studio: darken the edges of a camera or scene, or tint them with any colour. Inside the inner radius the image is left untouched, and transparent areas of a source stay transparent.[/SIZE][/COLOR]
+[/QUOTE]
+
+[CENTER][IMG]https://raw.githubusercontent.com/The-Geek-Freaks/Vignetter/refs/heads/main/docs/banner.png[/IMG][/CENTER]
+
+[B]Version 3.0.0 fixes the black image on Linux and macOS.[/B] The shader of 2.0 did not compile on OpenGL, so the filter drew nothing. Scenes that use 2.0 keep working and keep their look.
+
+[B]Third-party notice:[/B] Vignetter is an independent script for OBS Studio. It is not part of OBS Studio and is not developed by, affiliated with or endorsed by the OBS Project.
+
+[B]AI disclosure (per the Forum Resource and IP Policy):[/B] This script is built with AI coding assistants operated and directed by the maintainer. Version 3.0.0 was rewritten with substantial assistance from Anthropic Claude (Lua code, the effect shader, the tests and the documentation). Every release is checked by automated tests that run the filter inside a real OBS Studio on Windows (Direct3D 11), Linux and macOS (OpenGL) and compare rendered pixels with a model of the shader. This description was drafted with AI assistance. Bug reports are welcome on the [URL='https://github.com/The-Geek-Freaks/Vignetter/issues']issue tracker[/URL].
+
+[HR][/HR]
+
+[SIZE=6][B][COLOR=#9370DB]Features[/COLOR][/B][/SIZE]
+[LIST]
+[*][B]Four shapes:[/B] oval, rectangle, diamond and star, with rotation and aspect ratio
+[*][B]Free position:[/B] move the centre of the vignette anywhere in the image
+[*][B]Dark or coloured:[/B] classic darkening, or any colour with the blend modes Normal, Multiply, Screen and Overlay
+[*][B]16 presets:[/B] Cinematic, Sepia, Dramatic, Vintage, Horror, Dream, Focus, Cyberpunk, Neon and more. A preset is a starting point: sliders you change afterwards stay as they are
+[*][B]English and German:[/B] the interface follows the language of OBS
+[*][B]Every renderer of OBS:[/B] Direct3D 11 on Windows, OpenGL on Linux and macOS
+[/LIST]
+
+[CENTER][IMG]https://raw.githubusercontent.com/The-Geek-Freaks/Vignetter/refs/heads/main/docs/features-shapes.png[/IMG]
+[SIZE=3][I]Shapes[/I][/SIZE]
+
+[IMG]https://raw.githubusercontent.com/The-Geek-Freaks/Vignetter/refs/heads/main/docs/presets-standard.png[/IMG]
+[SIZE=3][I]Presets[/I][/SIZE]
+
+[IMG]https://raw.githubusercontent.com/The-Geek-Freaks/Vignetter/refs/heads/main/docs/presets-creative.png[/IMG]
+[SIZE=3][I]Creative presets[/I][/SIZE][/CENTER]
+
+[HR][/HR]
+
+[SIZE=6][B][COLOR=#9370DB]Installation & Usage[/COLOR][/B][/SIZE]
+[LIST=1]
+[*][B]Download[/B] vignetter.lua and add it under Tools → Scripts
+[*][B]Add "Vignetter"[/B] as a filter to any source or scene (Filters → + → Vignetter)
+[*][B]Pick a preset[/B] or set inner radius, outer radius and opacity yourself
+[/LIST]
+
+To update from 2.0, replace the file and reload the script. Filters you adjusted in 2.0 keep their look (the option "Classic darkening (Vignetter 2.0)" is ticked for them); untick it to get the corrected vignette that no longer brightens the middle of the image.
+
+[HR][/HR]
+
+[SIZE=6][B][COLOR=#9370DB]Technical Details[/COLOR][/B][/SIZE]
+[TABLE]
+[TR]
+[TD][B]Languages[/B]
+[SIZE=2]English & German (follows OBS)[/SIZE][/TD]
+[TD][B]OBS[/B]
+[SIZE=2]30.0+ (tested with 32.2 and 33.1)[/SIZE][/TD]
+[TD][B]Platforms[/B]
+[SIZE=2]Windows, macOS, Linux[/SIZE][/TD]
+[TD][B]License[/B]
+[SIZE=2]GPL-3.0[/SIZE][/TD]
+[/TR]
+[/TABLE]
+
+[CENTER][URL='https://github.com/The-Geek-Freaks/Vignetter']GitHub[/URL] · [URL='https://github.com/The-Geek-Freaks/Vignetter/blob/main/CHANGELOG.md']Changelog[/URL] · [URL='https://tgf.click/discord']Discord[/URL] · [URL='https://ko-fi.com/thegeekfreaks']Ko-fi[/URL][/CENTER]

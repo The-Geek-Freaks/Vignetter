@@ -20,7 +20,7 @@
 
 > **Version 3.0.0 fixes the black image on Linux and macOS** ([#1](https://github.com/The-Geek-Freaks/Vignetter/issues/1)). The shader of 2.0 did not compile on OpenGL, so the filter drew nothing. Scenes that use Vignetter 2.0 keep working; see [Upgrading from 2.0](#-upgrading-from-20).
 
-> **AI disclosure** (as required by the [OBS Forum Resource and IP Policy](https://obsproject.com/forum/threads/forum-resource-and-ip-policy.178569/)): this project is built with AI coding assistants operated and directed by the maintainer. Version 3.0.0 was rewritten with substantial assistance from Anthropic Claude (Lua code, the effect shader, the tests in `dev/` and this documentation). Every release is checked by the automated tests described under [Development](#-development), which run the filter inside a real OBS Studio on Linux (OpenGL) and Windows (Direct3D 11). Bug reports are welcome on the [issue tracker](https://github.com/The-Geek-Freaks/Vignetter/issues).
+> **AI disclosure** (as required by the [OBS Forum Resource and IP Policy](https://obsproject.com/forum/threads/forum-resource-and-ip-policy.178569/)): this project is built with AI coding assistants operated and directed by the maintainer. Version 3.0.0 was rewritten with substantial assistance from Anthropic Claude (Lua code, the effect shader, the tests in `dev/` and this documentation). Every release is checked by the automated tests described under [Development](#-development), which run the filter inside a real OBS Studio on Windows (Direct3D 11), Linux and macOS (OpenGL). Bug reports are welcome on the [issue tracker](https://github.com/The-Geek-Freaks/Vignetter/issues).
 
 ## 📑 Table of Contents
 - [✨ Features](#-features)
@@ -41,7 +41,7 @@
 - **16 presets**: from Cinematic and Sepia to Cyberpunk and Neon Lights. A preset is a starting point: change any slider afterwards and it stays that way.
 - **Leaves the middle alone**: inside the inner radius the image is untouched, and transparent areas of a source stay transparent.
 - **English and German**: the interface follows the language of OBS.
-- **Works with every renderer of OBS**: Direct3D 11 on Windows, OpenGL on Linux and macOS.
+- **Works with every renderer of OBS**: Direct3D 11 on Windows, OpenGL on Linux and macOS, all three tested automatically.
 
 <div align="center">
   <img src="docs/features-shapes.png" alt="Vignetter Shape Options" width="700"/>
@@ -158,7 +158,7 @@ python dev/effect_to_hlsl.py vignetter.lua
 python dev/rig/run_desktop.py --obs C:\path\to\obs-portable --scripts vignetter.lua dev/tests/obs_live_check.py
 ```
 
-The live check renders a colour source through the filter and compares pixels with a Python model of the shader, for every shape and blend mode, and it drives the filter dialog (presets, buttons, settings saved by 2.0). [GitHub Actions](https://github.com/The-Geek-Freaks/Vignetter/actions/workflows/tests.yml) runs all of this on Linux and Windows for every push.
+The live check renders a colour source through the filter and compares pixels with a Python model of the shader, for every shape and blend mode, and it drives the filter dialog (presets, buttons, settings saved by 2.0). [GitHub Actions](https://github.com/The-Geek-Freaks/Vignetter/actions/workflows/tests.yml) runs all of this on Linux, Windows and macOS for every push.
 
 ## ☕ Donate
 

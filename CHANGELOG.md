@@ -22,7 +22,7 @@ The script was rewritten. The filter id and all setting names are unchanged, so 
 - *Apply preset again* button and a *Custom* entry at the top of the preset list.
 - Tooltips for the sliders.
 - *Classic darkening (Vignetter 2.0)* tick box for the previous rendering of the dark vignette.
-- Tests in `dev/`: offline tests against a mock of the OBS API, and a live check that runs the filter inside a real OBS Studio (Linux/OpenGL in a container, Windows/Direct3D 11 with a portable OBS) and compares rendered pixels with a model of the shader. GitHub Actions runs them for every push.
+- Tests in `dev/`: offline tests against a mock of the OBS API, and a live check that runs the filter inside a real OBS Studio (Linux/OpenGL in a container, Windows/Direct3D 11 with a portable OBS, macOS/OpenGL) and compares rendered pixels with a model of the shader. GitHub Actions runs them for every push.
 - `LICENSE` file (GPL-3.0, as stated in the README since the first release) and this changelog.
 
 ### Changed
