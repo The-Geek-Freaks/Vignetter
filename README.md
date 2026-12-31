@@ -155,7 +155,7 @@ docker run --rm -e RIG_SCRIPTS=vignetter.lua -v "$PWD":/work obs-rig dev/tests/o
 
 # Windows: compile the shader with the Direct3D compiler, then run inside a portable OBS
 python dev/effect_to_hlsl.py vignetter.lua
-python dev/rig/run_windows.py --obs C:\path\to\obs-portable --scripts vignetter.lua dev/tests/obs_live_check.py
+python dev/rig/run_desktop.py --obs C:\path\to\obs-portable --scripts vignetter.lua dev/tests/obs_live_check.py
 ```
 
 The live check renders a colour source through the filter and compares pixels with a Python model of the shader, for every shape and blend mode, and it drives the filter dialog (presets, buttons, settings saved by 2.0). [GitHub Actions](https://github.com/The-Geek-Freaks/Vignetter/actions/workflows/tests.yml) runs all of this on Linux and Windows for every push.
